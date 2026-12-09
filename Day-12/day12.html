@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header{
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            text-align:center;
+        }
+        .s1{
+            padding:30px;
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap:20px;
+        }
+        .s1 img{
+            width:100%;
+            height:100%;
+        }
+        .s2{
+            padding:30px;
+            text-align:center;
+        }
+        .s2 button{
+            background:transparent;
+            padding:20px;
+            border:none;
+        }
+        .s2 button:hover{
+            background:black;
+            color:white;
+        }
+        footer{
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            text-align:center;
+            gap:20px;
+        }
+        footer button{
+            background:black;
+            color:white;
+        }
+        .footerparent img{
+            width:50px;
+            height:50px;
+        }
+        .footerparent{
+            padding:20px;
+            display:grid;
+            gap:20px;
+            grid-template-columns:1fr 4fr;
+        }
+        @media screen and (width<800px){
+            .s1{
+                 grid-template-columns: 1fr 1fr 1fr;
+               }
+            .s2 img{
+                    font-size:5px;
+            }
+        }
+        @media screen and (width<500px)
+        {
+            .s1,footer{
+                grid-template-columns: 1fr 1fr;
+            }
+            .s2 img{
+                width:200px;
+            }
+        }
+        @media screen and (width<300px){
+            .s1,footer{
+                grid-template-columns: 1fr;
+            }
+            html{
+                font-size:10px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <header>
+    <h1>ICON</h1>
+    <h1>MY FOOD</h1>
+    <h1>MAIL</h1>
+    </header>
+
+    <section class="s1">
+        <div class="card">
+            <div><img src="https://i.pinimg.com/originals/10/b9/84/10b984c0f6e3c8dbae536451df320ee2.jpg" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://i.pinimg.com/originals/10/b9/84/10b984c0f6e3c8dbae536451df320ee2.jpg" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://i.pinimg.com/originals/10/b9/84/10b984c0f6e3c8dbae536451df320ee2.jpg" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://i.pinimg.com/originals/10/b9/84/10b984c0f6e3c8dbae536451df320ee2.jpg" alt=""></div>
+            <h2>Lorem ipsum dolor sit ametr.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://tse4.mm.bing.net/th/id/OIP._zYyMqxUoE4MwwMhsc52DAHaE7?r=0&pid=Api&h=220&P=0" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://tse4.mm.bing.net/th/id/OIP._zYyMqxUoE4MwwMhsc52DAHaE7?r=0&pid=Api&h=220&P=0" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://tse4.mm.bing.net/th/id/OIP._zYyMqxUoE4MwwMhsc52DAHaE7?r=0&pid=Api&h=220&P=0" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+        <div class="card">
+            <div><img src="https://tse4.mm.bing.net/th/id/OIP._zYyMqxUoE4MwwMhsc52DAHaE7?r=0&pid=Api&h=220&P=0" alt=""></div>
+            <h2>Lorem ipsum dolor sit amet consectetur.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati.</p>
+        </div>
+
+    </section>
+
+    <section class="s2">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+
+        <p>About Me</p>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.F0VIx8YWXbW5UavS3JOdsQHaHa?r=0&pid=Api&h=220&P=0" alt="">
+        <h1>I am Who i am</h1>
+        <p>With passion for real,good food</p>
+        <p>lorem ipsum- i love kachori</p>
+    </section>
+
+    <footer>
+        <div> 
+            <h1>Footer</h1>
+            <p> qwert yu in posaiden lorem ipsum yutu futa</p>
+        </div>
+
+        <div> 
+            <h1>Blog Posts</h1>
+            <div class="footerparent">
+              <div><img src="https://tse3.mm.bing.net/th/id/OIP.F0VIx8YWXbW5UavS3JOdsQHaHa?r=0&pid=Api&h=220&P=0" alt=""></div>
+               <div>
+                <p>lorem</p>
+                <p>matiks game play</p>
+               </div>
+            </div>
+
+            <div class="footerparent">
+              <div><img src="https://tse3.mm.bing.net/th/id/OIP.F0VIx8YWXbW5UavS3JOdsQHaHa?r=0&pid=Api&h=220&P=0" alt=""></div>
+               <div>
+                <p>lorem</p>
+                <p>matiks game play</p>
+               </div>
+            </div>
+        </div>
+         <div> 
+            <h1>Popular tabs</h1>
+            <Button>travel</Button>
+            <Button>travel</Button>
+            <Button>travel</Button>
+            <Button>travel</Button>
+            <Button>travel</Button>
+            <Button>travel</Button>
+        </div>
+
+    </footer>
+</body>
+</html>

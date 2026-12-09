@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Federant&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        header{
+            background-color:black;
+            color:rgb(2, 82, 132);
+            padding:2%;
+            display: flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        header span{
+            color:rgb(0, 89, 121);
+            border:2px solid rgb(0, 89, 121);
+            padding:2px;
+            margin:10px;
+        }
+        nav a{
+            color:white;
+            padding:10px;
+            transition:all 0.3s;
+        }
+        nav a:hover{
+            color:rgb(2, 117, 159);
+        }
+        .s1{
+            background-color:black;
+            color:white;
+            padding:2%;
+            display:flex;
+            align-items:center;
+            font-size:1.5rem;
+            line-height: 1.5;
+        }
+        .s1>div{
+            flex-basis:50%;
+               }
+        .s1 span{
+            color:rgb(0, 107, 128);
+        }
+        .s1 img{
+            width:100%;
+            height:100%;
+        }
+        .btn1,.btn2{
+            color:white;
+            padding:10px;
+            border:2px solid rgb(0, 81, 128);
+            background: transparent;
+            transition:all 0.2s;
+        }
+        .btn1{
+            background:rgb(0, 94, 128);
+            color:rgb(253, 253, 253);
+        }
+        .btn1:hover,.btn2:hover{
+            transform: translate(0,-5px);
+        }
+        .s2{
+            background:black;
+            padding:20px;
+        }
+      .s2 > div {
+            background: rgb(43, 46, 53);
+            padding: 20vh 20px; /* Reduced from 80vh */
+            display: flex;  
+            justify-content: center;
+            align-items: center;
+             } 
+        .s2 h1{
+            background:rgb(0, 105, 128);
+            padding:20px;
+            color:white;
+        }
+        .s3{
+            background-color:black;
+            color:white;
+            padding:5px;
+            text-align: start;
+           
+        }
+        .parent{
+          display:flex;
+          gap:20px;
+          font-size:1.3rem;
+          padding:3%;
+        }
+        .child{
+            padding:20px;
+            text-align:center;
+            background:rgb(31, 30, 30);
+            height:40vh;
+            transition: all 0.2s;
+            border:1px solid black;
+        }
+        .child i{
+            font-size:2.2rem;
+            color:rgb(4, 116, 176);
+        }
+        .s3 h1{
+            text-decoration: 3px solid rgba(0, 98, 128, 0.684) underline;
+            padding:20px;
+            text-underline-position: 20px;
+        }
+        .child:hover{
+            border:1px solid green;
+            transform:translate(0,-6px);
+        }
+        .s4{
+            background:black;
+            padding:4%;
+            color:white;
+            text-align:center;
+        }
+        .container{
+          display:flex;
+          gap:20px;
+         justify-content:center;
+        }
+        .item{
+            background:rgb(28, 29, 30);
+            padding:20px;
+            flex-basis:30%;
+        }
+        .s4 img{
+                width:100%;
+                height:300px;
+            }
+
+        .s5{
+           background:black;
+            padding:4%;
+            color:white;
+            text-align:center;
+        }
+        table{
+            width:100%;
+            padding:20px;
+        }
+        td,th{
+            border:1px solid white;
+            padding:20px;
+        }
+        th{
+            background-color:rgb(22, 51, 82);
+            color:white;
+        }
+        .s6{
+            background:black;
+            padding:4%;
+            color:white;
+            height: 500px;
+            display:flex;
+        }
+        .s6 div{
+            font: size 1.5rem;
+            line-height:1.5rem;
+            flex-basis: 50%;
+        }
+        i{
+            color:rgb(0, 109, 128);
+        }
+        li::marker{
+            color:green;
+            font-size: 1.2rem;
+        }
+        footer{
+            color:white;
+            text-align:start;
+            background-color:rgb(7, 34, 67);
+            height:150px;
+        }
+        footer div{
+            color:white;
+            text-align:end;
+            background-color:rgb(7, 34, 67);
+            height:200px;
+        }
+          @media screen and (width<400px){
+           .s1,.parent,.container,.s6,header{
+               flex-direction:column;
+           }
+           table{
+             width:50px;
+             font-size:8px;
+           }
+        }
+
+        @media screen and (max-width: 400px) {
+    .s2 > div {
+        padding: 40px 10px; /* Reset padding for small screens */
+    }
+    .s2 {
+        width: 100%; /* Ensure it spans the width on mobile */
+        height: auto;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span>CD</span>Charan Dev</h1>
+        <nav>
+            <a href="">About</a>
+            <a href="">Achievements</a>
+            <a href="">projects</a>
+            <a href="">Education</a>
+            <a href="">Contact</a>
+        </nav>
+    </header>
+    <section class="s1">
+        <div>
+            <h2>Hi, I'M <span>Charan Dev</span></h2>
+            <h2>This my portfolio which showcase my projects.</h2>
+            <button class="btn1">View Projects</button>
+            <button class="btn2">Download CV</button>
+        </div>
+        <div>
+            <img src="https://tse3.mm.bing.net/th/id/OIP.j_de7vt2TZB7cRjaQ_1Y3wHaEJ?r=0&pid=Api&h=220&P=0" alt="404-Not Found">
+        </div>
+    </section>
+    <section class="s2">
+        <div>
+            <h1>Fullstack Dev</h1>
+        </div>
+    </section>
+
+    <section class="s3">
+        <h1>What i worked on</h1>
+        <div class="parent">
+            <div class="child">
+                <i class="fa-solid fa-house"></i>
+                <h1>Web design</h1>
+                <p>Used to develop or build web applications with better UI</p>
+            </div>
+            <div class="child">
+                <h1>Web devlopment</h1>
+                <p>Used to develop or build web applications with better UI</p>
+            </div>
+            <div class="child">
+                <h1>SEO</h1>
+                <p>Used to develop or build web applications with better UI</p>
+            </div>
+            <div class="child">
+                <h1>UI/UX</h1>
+                <p>Used to develop or build web applications with better UI</p>
+            </div>
+            <div class="child">
+                <h1>Deployment</h1>
+                <p>Used to develop or build web applications with better UI</p>
+            </div>
+        </div>
+    </section>
+    <section class="s4">
+        <h1>Most Sold Product</h1>
+        <div class="container">
+
+            <div class="item">
+                <div><img src="https://static.tildacdn.one/tild3665-3635-4631-a430-646164343766/exotic-fruits-blog.jpeg" alt="not found">  </div>
+                    <h3>Fruits</h3>
+                    <p>Exotic fruits</p>
+                    <button class="btn2">view status</button>
+              
+            </div>
+
+            <div class="item">
+                <div><img src="https://tse1.mm.bing.net/th/id/OIP.ieMW3sTUkI9TejVb3j1qqgHaE8?r=0&pid=Api&h=220&P=0" alt="not found">  </div>
+                    <h3>Student registration form</h3>
+                    <p>A personal portfolio website to showcase my skills and projects.</p>
+                    <button class="btn2">view form</button>
+            </div  >
+
+        
+                <div class="item">
+                   <div><img src="https://i.pinimg.com/originals/10/b9/84/10b984c0f6e3c8dbae536451df320ee2.jpg" alt="not found"></div>
+                    <h3>Panipuri  website</h3>
+                    <p>A personal portfolio website built using recent data of panipuri stalls which cause more rises diaharea cases.</p>
+                    <button class="btn2">Calculator projects</button>
+                </div>
+              
+            </div>
+        </div>
+    </section>
+    <section class="s5">
+        <h1>Ration Stock</h1>
+        <table>
+           <tr>
+             <th>Product</th>
+             <th>Company</th>
+             <th>Expiry-Date</th>
+             <th>Quantity</th>
+           </tr>
+
+           <tr>
+             <td>Ragi flour</td>
+             <td>Aashirvad</td>
+             <td>11-11-2026</td>
+             <td>50</td>
+            </tr>
+
+            <tr>
+             <td>Groundnuts</td>
+             <td>Ganga</td>
+             <td>22-12-2026</td>
+             <td>40</td>
+           </tr>    
+
+            <tr>
+             <td>Chocolate(Diary milk,5star)</td>
+             <td>Cadbury</td>
+             <td>22-01-2027</td>
+             <td>40</td>
+           </tr>  
+        </table>
+    </section>
+
+    <section class="s6">
+      <div>
+         <h1>Achievements</h1>
+            <ul>
+                <li>Best quality product without damage</li>
+                <li>Top 2% in our vizag with low cost then D-mart with better quality</li>
+                <li>Won the most orders award from ziggy</li>
+            </ul>
+        </div> 
+    </section>
+    <footer>
+        <p>@2026-Charan Dev.All right reserved to dev under copyrright act.</p>
+         <div>
+            <h1>Contacts</h1>
+            <ul>
+                <p><i class="fa-solid fa-envelope"></i>Email:devgit13@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i>Phone:9618614361</p>
+                <p><i class="fa-solid fa-globe"></i>Website:portfolio.com</p>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MC'DOOMSTAT | Burger Kingdom</title>
+
+    <style>
+
+        /* 1. GLOBAL STYLES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: white;
+        }
+
+        /* 2. HEADER */
+
+        header {
+            min-height: 75px;
+            width: 100%;
+            background: linear-gradient(to right, #000, #202020);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 5%;
+            gap: 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: #16a34a;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #22c55e;
+        }
+
+        /* 3. HERO SECTION */
+
+        .hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(
+                    to right,
+                    rgba(0,0,0,0.9),
+                    rgba(0,0,0,0.2)
+                ),
+                url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: clamp(40px, 6vw, 70px);
+            color: #22c55e;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* 4. COMMON BUTTON */
+
+        .btn {
+            display: inline-block;
+            background: #15803d;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #22c55e;
+            color: black;
+            transform: translateY(-3px);
+        }
+
+        /* 5. SECTION COMMON STYLING */
+
+        .section {
+            padding: 70px 6%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #22c55e;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #ccc;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* 6. LATEST FLAVOUR SECTION */
+
+        .featured {
+            background: #111;
+        }
+
+        .featured-card {
+            max-width: 550px;
+            margin: auto;
+            background: #fff;
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .featured-card h3 {
+            margin: 20px 0 12px;
+            font-size: 25px;
+        }
+
+        .featured-card p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        /* 7. AVAILABLE BURGERS */
+
+        .products {
+            background: #102b15;
+        }
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 18px 0 12px;
+            font-size: 23px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            display: block;
+            color: #15803d;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* 8. RECOMMENDATION SECTION */
+
+        .recommend {
+            background: #080808;
+        }
+
+        .recommend-content {
+            max-width: 800px;
+            margin: auto;
+            padding: 35px;
+            background: linear-gradient(135deg, #14351a, #202020);
+            border-radius: 15px;
+        }
+
+        .recommend-content h2 {
+            color: #22c55e;
+            margin-bottom: 15px;
+        }
+
+        .recommend-content p {
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* 9. FOOTER */
+
+        footer {
+            background: #000;
+            padding: 30px 5%;
+            text-align: center;
+            color: #aaa;
+        }
+
+        footer h2 {
+            color: #22c55e;
+            margin-bottom: 12px;
+        }
+
+        /* 10. TABLET RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        /* 11. MOBILE RESPONSIVENESS */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 40px 6%;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 50px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>MC'DOOMSTAT</h1>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#available">AVAILABLE</a>
+            <a href="#marvel">MARVEL</a>
+            <a href="#burger">RECOMMEND</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <h2>WELCOME TO LATVERIA</h2>
+
+                <p>
+                    Experience the ultimate burger kingdom.
+                    Discover powerful flavours inspired by
+                    the world of Doctor Doom.
+                </p>
+
+                <a href="#available" class="btn">
+                    Explore Burgers
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT / LATEST FLAVOUR -->
+
+        <section class="section featured" id="about">
+
+            <h2 class="section-title">
+                Latest Flavours Available
+            </h2>
+
+            <p class="section-description">
+                Introducing the newest addition to our kingdom.
+            </p>
+
+            <div class="featured-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=900"
+                    alt="Special burger with fresh ingredients"
+                >
+
+                <h3>Doom Death Burger</h3>
+
+                <p>
+                    Hello everyone! This is our new flavour,
+                    available exclusively in our Latveria store.
+                    Experience a powerful combination of
+                    flavours in every bite.
+                </p>
+
+                <button class="btn" type="button">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- AVAILABLE BURGERS -->
+
+        <section class="section products" id="available">
+
+            <h2 class="section-title">
+                Available Burgers
+            </h2>
+
+            <p class="section-description">
+                Choose your favourite burger from our kingdom.
+            </p>
+
+            <div class="product-grid">
+
+                <!-- CARD 1 -->
+
+                <article class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"
+                        alt="Classic chicken burger"
+                    >
+
+                    <h3>Fierce Burger</h3>
+
+                    <p>
+                        Mc'Chicken made with wasabi
+                        and soya sauce.
+                    </p>
+
+                    <span class="price">₹199</span>
+
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+
+                <article class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=900"
+                        alt="Delicious special burger"
+                    >
+
+                    <h3>Doom Stat Burger</h3>
+
+                    <p>
+                        Our signature burger with
+                        special Latverian flavours.
+                    </p>
+
+                    <span class="price">₹249</span>
+
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+
+                <article class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=900"
+                        alt="Fresh double burger"
+                    >
+
+                    <h3>Doom Death Burger</h3>
+
+                    <p>
+                        A powerful combination of
+                        cheese, vegetables and sauces.
+                    </p>
+
+                    <span class="price">₹299</span>
+
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+
+                <article class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=900"
+                        alt="Cheese burger"
+                    >
+
+                    <h3>Kingdom Cheese Burger</h3>
+
+                    <p>
+                        A delicious cheese-filled
+                        burger for cheese lovers.
+                    </p>
+
+                    <span class="price">₹219</span>
+
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=900"
+                        alt="Vegetarian burger"
+                    >
+                    <h3>Latveria Tikki Burger</h3>
+                    <p>
+                        McAloo Tikki Burger.
+                        No onion, no garlic,
+                        with a drink of your choice.
+                    </p>
+                    <span class="price">₹179</span>
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=900"
+                        alt="Crispy chicken burger"
+                    >
+
+                    <h3>Warrior Burger</h3>
+
+                    <p>
+                        Crispy chicken, fresh lettuce
+                        and our special house sauce.
+                    </p>
+
+                    <span class="price">₹229</span>
+
+                    <button class="btn" type="button">
+                        Add to Cart
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MARVEL SECTION -->
+
+        <section class="section recommend" id="marvel">
+
+            <h2 class="section-title">
+                Enter the Marvel Kingdom
+            </h2>
+
+            <p class="section-description">
+                A flavourful experience inspired by
+                the Marvel universe.
+            </p>
+
+            <div class="recommend-content">
+
+                <h2>Only the Strongest Flavours</h2>
+
+                <p>
+                    Discover our special collection inspired
+                    by the powerful characters and stories
+                    of the Marvel universe.
+                </p>
+
+                <a href="#available" class="btn">
+                    Discover Menu
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="section recommend" id="burger">
+            <div class="recommend-content">
+                <h2>Our Recommendation</h2>
+                <p>
+                    Not sure what to order?
+                    Start with our Doom Death Burger.
+                    Experience our signature flavours
+                    and discover your favourite.
+                </p>
+                <a href="#available" class="btn">
+                    View All Burgers
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>MC'DOOMSTAT</h2>
+        <p>
+            Taste the power of Latveria.
+        </p>
+        <p>
+            &copy; 2026 MC'DOOMSTAT.
+            All Rights Reserved.
+        </p>
+    </footer>
+</body>
+</html>
