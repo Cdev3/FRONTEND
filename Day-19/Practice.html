@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="details">Hello dev</h2>
+    <h2 id="Score">grade</h2>
+    <h2 id="predict">Even or Odd</h2>
+    <h2 id="run">For loop</h2>
+
+
+    <script>
+    name=prompt("enter the name")
+    age=+prompt("enter the age")
+    city=prompt("enter the city name")
+
+    let a=document.getElementById('details')
+    a.innerHTML=`Hello i am ${name} i am a ${age} years old living in ${city}`
+    a.style.color='green'
+    console.log(a)
+
+    /*MARKS*/
+     marks=+prompt("enter marks")
+
+       if (marks>75 && marks<100){
+        grade="A"
+       }else if(marks>35){
+        grade="B"
+       }else{
+        grade="F"
+       }     
+    
+       let b = document.getElementById('Score');
+       b.innerHTML=`hello ${name} for your ${marks} marks the grade is ${grade}`
+       a.style.color='green'
+       console.log(b)
+
+
+    let c=30
+     if (c%2==0){
+           console.log("even")
+     }else{
+           console.log("odd")
+     }
+  
+
+      for(let i=0;i<=49;i++){
+        console.log(i)
+       }
+
+        for (let i = 1; i <= 50; i++) {
+             if (i % 2 == 0) {
+        console.log(i);
+        }
+    }
+
+
+
+    
+       while(j<=20){
+        console.log(j)
+        j++
+       }
+
+    </script>
+</body>
+</html>

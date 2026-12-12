@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="title">Hello Dev</h1>
+    <h2 id="Score">grade</h2>
+    <script>
+     
+      /*let inp1=+prompt('enter a num')
+       let inp2=+prompt('enter a num')
+       console.log(inp1,inp2)
+
+      let p=+prompt('enter a num')
+       let p=+prompt('enter a num')
+       console.log(p+p) */
+
+    /*   let student=true
+
+       if(student){
+        console.log('access granted for the portal')
+       }
+       else{
+        console.log('not granted')
+       } */
+       name=prompt("enter your name")
+       marks=+prompt("enter your marks")
+
+       let grade=95;
+
+       if (marks>75 && marks<100){
+        grade="A"
+       }else if(marks>35){
+        grade="B"
+       }else{
+        grade="F"
+       }     
+
+     /* let a=document.getElementById('title')
+      a.innerHTML='welcome to the webpage'
+      a.style.color='blue'
+      a.style.background='orange'
+      a.style.padding='20px'
+      console.log(a) */
+
+       let b = document.getElementById('Score');
+       b.innerHTML=`hello ${name} for your ${marks} marks the grade is ${grade}`
+        a.style.color='white'
+      a.style.background='green'
+      a.style.padding='20px'
+       console.log(b)
+
+     /*  for(let i=0;i<=10;i++){
+        console.log(i)
+       }
+
+       let j=10
+
+       while(j<=20){
+        console.log(j)
+        j++
+       }*/
+
+    </script>
+</body>
+</html>
