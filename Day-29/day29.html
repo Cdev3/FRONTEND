@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* Synchronous-first priority // executed at first as it contains microtasks and executes then in a sequential order line by line 
+           Asynchronous-second priority//executed parallely due to the time it takes to execute it 
+           */
+          console.log('one')
+
+          setTimeout(() => {
+            console.log('two')
+
+          }, 5000);
+
+          console.log('three')
+    </script>
+</body>
+</html>
