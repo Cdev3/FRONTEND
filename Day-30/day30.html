@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+/* Promises-this is a object that represents the eventual completion or failure of an asynchronous operation
+   
+    promises had three states: fulfilled,rejected,pending
+    
+
+
+*/
+let val=10
+let prom=new Promise((res,rej)=>{
+    if(val==10){
+        res('promise is resolved')
+    }else{
+        rej('promise is rejected')
+    }
+})
+
+prom.then((res)=>{console.log(res)})
+.catch((err)=>{console.log(err)})
+
+
+
+let cart=new Promise((res)=>{
+    setTimeout(() => {
+        res('products are added to the cart')
+    }, 2000);
+})
+let payment=new Promise((res)=>{
+    setTimeout(() => {
+        res('transaction completed')
+    }, 5000);
+})
+let order=new Promise((res)=>{
+    setTimeout(() => {
+        res('order placed')
+    }, 2000);
+})
+
+/*
+cart.then((data)=>{
+    console.log(data)
+    return payment
+}).then((data)=>{
+    console.log(data)
+    return order
+}).then((data)=>{
+    console.log(data)
+}).catch((err)=>console.log(err)) */
+
+/* function method in promises*/
+async function getprom(){
+    let res=await prom
+    console.log(res)
+}
+getprom()
+
+async function ecom(){
+    let c=await cart
+    console.log(c)
+    let p=await payment
+    console.log(p)
+    let o=await order
+    console.log(o)
+}
+ecom()
+
+/* promise-any and all method*/
+Promise.any([cart,payment,order]).then((data)=>{
+    console.log(data)
+})
+Promise.all([cart,payment,order]).then((data)=>{
+    console.log(data)
+})
+
+let apilink='https://fakestoreapi.com/products'
+
+async function getapidata(){
+    let data=await fetch(apilink)
+    let finaldata=await data.json()
+    console.log(finaldata)
+}
+getapidata()
+
+//Creating card using map
+//api call-any theme
+
+
+
+    </script>
+</body>
+</html>
