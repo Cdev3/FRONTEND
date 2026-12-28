@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* Fetch()-used to make an api call */
+
+    let apilink = "https://fakestoreapi.com/products";
+
+    async function apidata(){
+        try {
+            let res = await fetch(apilink);
+            let finalres = await res.json();
+            console.log(finalres);
+        } catch(err) {
+            console.log(err);
+        }
+    }
+
+    apidata();
+
+
+
+
+    </script>
+</body>
+</html>

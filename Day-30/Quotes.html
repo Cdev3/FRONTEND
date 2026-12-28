@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            height:100vh;
+            text-align:center;
+            background-color:rgb(254, 249, 244);
+        }
+        #container{
+            background:green;
+            color:white;
+            padding:20px;
+        }
+        #author{
+            color:rgb(0, 0, 0);
+            padding:20px;
+            text-align:end;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <h1 id="container"></h1>
+        <h3 id="author"></h3>
+        <button onclick="getapidata()">generate random posts</button>
+    </div>
+
+    <script>
+        async function getapidata(){
+            let random=Math.round(Math.random()*30)
+            let url=`https://dummyjson.com/posts`
+            let res=await fetch(url)
+            let finalres=await res.json()
+            document.getElementById('container').innerText=finalres.posts[random].title;
+            document.getElementById('author').innerText=finalres.posts[random].tags;
+            console.log(finalres.posts[random].tags)
+        }
+        getapidata()
+
+
+    </script>
+</body>
+</html>
