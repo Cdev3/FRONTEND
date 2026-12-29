@@ -24,11 +24,12 @@ img{
         <input type="search" id="search" placeholder="search product">
         <select id="sort">
             <option value="all">All Prices</option>
-            <option value="100">Below $100</option>
-            <option value="300">Below $300</option>
-            <option value="700">Below $700</option>
-            <option value="above900">Above $900</option>
+            <option value="low">Below $100</option>
+            <option value=" ">Below $300</option>
+            <option value=" ">Below $700</option>
+            <option value="high">Above $900</option>
         </select>
+        <input type="text" id="find" placeholder="find categories">
     </div>
     <div id="container"></div>
     
@@ -39,37 +40,53 @@ img{
             let finaldata=await data.json()
             displayproducts(finaldata)
 
+        //Products
         let search=document.getElementById('search')
         search.addEventListener('input',function(){
         console.log(search.value.toLowerCase())
         let filteredarr=finaldata.filter((val)=>val.title.toLowerCase().includes(search.value.toLowerCase()))
         console.log(filteredarr)
         displayproducts(filteredarr)
+        
+
+
+        //Categories
+        let find=document.getElementById('find')
+        find.addEventListener('input',function(){
+        console.log(find.value.toLowerCase())
+        let filteredarr=finaldata.filter((val)=>val.category.toLowerCase().includes(find.value.toLowerCase()))
+        console.log(filteredarr)
+        displayproducts(filteredarr)
+        })
+
         })
 
         let sort=document.getElementById('sort')
         sort.addEventListener('change',function(){
             if(sort.value==''){
-            displayproducts(products)
+            displayproducts(finaldata)
         }
 
         if(sort.value=='low'){
-            let arr=[...products].sort((a,b)=>{
+            let arr=[...finaldata].sort((a,b)=>{
                 return a.price-b.price
             })
             displayproducts(arr)
         }
 
         if(sort.value=='high'){
-            let arr=[...products].sort((a,b)=>{
-                return a.price-b.price
+            let arr=[...finaldata].sort((a,b)=>{
+                return b.price-a.price
             })
             displayproducts(arr)
         }
         
     }
+     
         )}
         getapidata()
+
+        
 
         function displayproducts(data){
             let output=''
