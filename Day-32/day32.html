@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* 
+        CLOSURES: when an inner function can able to remember and can able to modify the variable
+                  which is defined in outer function even after the execution of outer function.
+
+
+       VAR,LET,CONST ; LOCALSTORAGE        
+        */
+       function outer(){
+        let c=0
+        console.log('outer is executed')
+        return function(){
+            console.log('inner is executed')
+            console.log(c)
+            c++
+        }
+       }
+       let a=outer()
+       a()
+       a()
+    
+    /*  SCOPES 
+        1)GLOBAL SCOPE-   variable used to access from anywhere from the code.(let,const,var)
+        2)BLOCK SCOPE-   variable can accesss with that block of code only unless the var is use , let and const cause undefined error as they cannot display output out of the block of code unlike var.(var-could be specified outside of the block.
+        let,Const-could be accessed inside the block)
+        3)LOCAL SCOPE- variable which are defined inside the function 
+        
+        VAR:
+            Var can be replaced.
+            Var can be reassigned.
+            Var can be hoisted
+            scopes-global,local
+        LET:
+            Let cannot be replaced.
+            Let can be reassigned.
+            Let cannot be hoisted because it was in tdz(temporal dead zone)
+            scopes-global,block,local
+        CONST:
+            Const cannot be replaced.
+            Const cannot be reassigned.
+            Const cannot be hoisted because it was in tdz(temporal dead zone)
+            scopes-global,block,local
+
+    */
+    var founder='sai ram sir'
+    let founder1='saketh sir'
+    const founder2='sai teja sir'
+    console.log(founder)
+    console.log(founder1)
+    console.log(founder2)
+
+    {
+      var sqltrainer='m sir'
+      let fronttrainer='st sir'
+      const apttrainer='y mam'
+      console.log(founder)
+      console.log(founder1)
+      console.log(founder2)
+      console.log(sqltrainer)
+      console.log(fronttrainer)
+      console.log(apttrainer)
+    }
+    console.log(sqltrainer)
+
+    function classroom(){
+      console.log(founder)
+      console.log(founder1)
+      console.log(founder2)  
+    }
+    classroom()
+
+    /*
+      Localstorage:Stores the data permananetly.
+      Sessionstorage:Stores the data within specific period of time.
+    */
+     
+    let student='dev'
+    localStorage.setItem('pfs8st',student)
+
+    let data=localStorage.getItem('pfs8st')
+    console.log(data)
+
+    let students=['dev','charan']
+    localStorage.setItem('pfs8st',JSON.stringify(students))
+
+     let data1=localStorage.getItem('pfs8st')
+    console.log(data)
+    
+    </script>
+    
+</body>
+</html>
