@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="search" id="inp1" placeholder="search products">
+    <input type="text" id="inp2" placeholder="Note">
+    <div class="res2">not yet started</div>
+
+    <button id="inp3">Click to place</button>
+    <div class="res3">not yet placed</div>
+
+    <div id="grandparent">
+        <div id="parent">
+             <button id="child">click</button>
+        </div>
+    </div>
+
+    <script>
+        /*  Debouncing:
+             1)Rate limiting method  for function/event.
+             
+            Throttling:
+             1)This is also another function call limiting techique where this executes atleast once during specified time interval unlike the debouncing.
+             example:1)handling scroll events.
+                     2)preventing repeatead order submissions
+           
+             
+        */
+        let inp1=document.getElementById('inp1')
+        c1=0
+        let timer1;
+        inp1.addEventListener('input',function(){
+        clearTimeout(timer1)
+        timer1=setTimeout(()=> {
+            console.log('api called',c1)
+            c1++
+        },500);
+        })
+
+        let inp2=document.getElementById('inp2')
+        let res2=document.getElementById('res2')
+        let timer2;
+        inp2.addEventListener('input',function(){
+            res2.innerHTML='still writing'
+            
+        })
+
+        let inp3=document.getElementById('inp3')
+        let res3=document.getElementById('res3')
+        let allowclick=true
+        let c3=0
+        inp3.addEventListener('click',function(){
+            res3.innerHTML='Order processing'
+            if(allowclick){
+                allowclick=false
+                setTimeout(() => {
+                    c3++
+                    res3.innnerHTML='order placed'+c3
+                    allowclick=true                    
+                },2000)
+            }
+        })
+
+        /* Event Bubbling: Event propagates from child to parent*/
+        /* Throttling: Event propagates from parent to child*/
+        let grandparent=document.getElementById('grandparent')
+        let parent=document.getElementById('parent')
+        let child=document.getElementById('child')
+        grandparent.addEventListener('click',function(){
+            console.log('grand parent is clicked')
+        })
+        parent.addEventListener('click',function(){
+            console.log('parent is clicked')
+        })
+        child.addEventListener('click',function(e){
+            e.stopPropagation()
+            console.log('child is clicked')
+        })
+        
+    </script>
+</body>
+</html>
